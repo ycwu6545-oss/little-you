@@ -834,3 +834,31 @@ The project now lives in the **Final Project** folder on the Desktop. All five p
    - **README.md:** `images/` added to the upload instructions and folder tree; new text-color palette line, a
      contrast note in Accessibility, the favicon in the feature list, matching tie headings, and a note that
      Ruby comes with macOS for the local-server step.
+
+---
+
+## Prompt 35
+
+**Prompt:**
+
+> let us publish our work to github
+
+**What we achieved:**
+
+We chose a **public** repository named **little-you**, with commits signed by Shelly's own email. The project
+folder became a git repository on the `main` branch, and a `.gitignore` keeps out Mac and editor files
+(`.DS_Store`, `.claude/`, `.vscode/`). All 19 project files went into the first commit, "Little You: final
+project website". GitHub's command-line tool (`gh`) was downloaded and checked against GitHub's published
+checksum. Shelly approved the sign-in in the browser with a one-time code.
+
+## Prompt 36
+
+**Prompt:**
+
+> i want to Commit it to GitHub
+
+**What we achieved:**
+
+The first sign-in attempt had stopped in the terminal, so a new browser sign-in was started, and Shelly approved
+it on github.com/login/device as **ycwu6545-oss**. The **little-you** repository was then created and the commit
+pushed: **https://github.com/ycwu6545-oss/little-you**. This prompt log update was committed and pushed too.
