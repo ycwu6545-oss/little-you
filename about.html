@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Little You: the story, inspiration, and quiz worlds behind these cute personality quizzes.">
+  <title>About | Little You</title>
+
+  <!-- Tab icon: Mochi's face (SVG for modern browsers, PNG as a backup and for phone home screens) -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="180x180">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Rounded Japanese-style font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared styles first, then styles just for this page -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/companion.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="Little You home">
+        <!-- Small mochi mascot used as the logo -->
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 22 C50 14 50 10 50 8" stroke="#8fb873" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="42" cy="12" rx="8" ry="4.5" fill="#c3dca9" transform="rotate(-25 42 12)"/>
+          <ellipse cx="58" cy="12" rx="8" ry="4.5" fill="#c3dca9" transform="rotate(25 58 12)"/>
+          <ellipse cx="50" cy="60" rx="42" ry="36" fill="#fff" stroke="#5b4b7a" stroke-width="4"/>
+          <circle cx="37" cy="58" r="4.5" fill="#5b4b7a"/>
+          <circle cx="63" cy="58" r="4.5" fill="#5b4b7a"/>
+          <ellipse cx="27" cy="68" rx="6" ry="3.5" fill="#f7b6cb"/>
+          <ellipse cx="73" cy="68" rx="6" ry="3.5" fill="#f7b6cb"/>
+          <path d="M44 67 q3 4 6 0 q3 4 6 0" stroke="#5b4b7a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+        Little <span>You</span>
+      </a>
+
+      <!-- Hamburger button: only visible on small screens -->
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quiz.html">Quizzes</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ===================== INTRO + LETTER FROM MOCHI ===================== -->
+    <section class="about-hero">
+      <div class="container about-hero-inner">
+
+        <div class="about-hero-text">
+          <span class="eyebrow">✦ about little you</span>
+          <h1>A tiny storybook world for <span class="highlight">big hearts</span></h1>
+          <p class="about-lead">
+            Little You is a collection of cute, storybook-style personality quizzes.
+            Each quiz is a short story, and the choices you make along the way reveal
+            the little character hiding inside you.
+          </p>
+          <p class="about-lead">
+            There are no right or wrong answers, and every result is a happy one.&nbsp;♡
+          </p>
+        </div>
+
+        <!-- A note from Mochi, styled like a page of Japanese stationery.
+             Mochi is a <button>: main.js makes it bounce and talk on hover or tap. -->
+        <aside class="letter reveal" aria-label="A note from Mochi">
+          <p class="letter-title">A note from Mochi</p>
+          <p class="letter-text">
+            Hello! I'm Mochi, your guide. I'll cheer you on during every quiz
+            and pop up to say hi now and then. Thank you for visiting!&nbsp;✿
+          </p>
+
+          <div class="letter-mochi-stage">
+            <p class="letter-bubble" aria-live="polite"></p>
+            <button class="letter-mochi" type="button" aria-label="Say hello to Mochi">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <ellipse cx="100" cy="186" rx="58" ry="8" fill="#5b4b7a" opacity="0.08"/>
+                <path d="M100 58 C100 44 100 36 100 30" stroke="#8fb873" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="86" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(-25 86 32)"/>
+                <ellipse cx="114" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(25 114 32)"/>
+                <path d="M22 130 C22 82 58 58 100 58 C142 58 178 82 178 130 C178 168 144 180 100 180 C56 180 22 168 22 130 Z"
+                      fill="#ffffff" stroke="#5b4b7a" stroke-width="5"/>
+                <path d="M30 140 q-14 -4 -12 -18" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M170 140 q14 -4 12 -18" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="74" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+                <ellipse cx="126" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+                <circle cx="77" cy="114" r="3" fill="#fff"/>
+                <circle cx="129" cy="114" r="3" fill="#fff"/>
+                <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+                <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+                <path d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </button>
+          </div>
+          <p class="letter-sign">— Mochi ♡</p>
+        </aside>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== INSPIRATION ===================== -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="eyebrow">✧ our inspiration</span>
+          <h2>Made from things we love</h2>
+          <p>The look and feel of Little You comes from three cozy places.</p>
+        </div>
+
+        <div class="inspo-grid">
+          <article class="card inspo-card theme-pink reveal">
+            <div class="inspo-icon" aria-hidden="true">📒</div>
+            <h3>Japanese stationery</h3>
+            <p>Washi-tape labels, dashed borders, soft pastel colors, and rounded corners, like a favorite notebook.</p>
+          </article>
+
+          <article class="card inspo-card theme-matcha reveal">
+            <div class="inspo-icon" aria-hidden="true">☕</div>
+            <h3>Character cafés</h3>
+            <p>Cafés where every snack has a cute face. Each quiz result is a little friend with its own personality.</p>
+          </article>
+
+          <article class="card inspo-card theme-sky reveal">
+            <div class="inspo-icon" aria-hidden="true">📖</div>
+            <h3>Picture books</h3>
+            <p>Every quiz is told one page at a time, with a small story to read and illustrated choices to tap.</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== THE THREE WORLDS ===================== -->
+    <section class="section worlds">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="eyebrow">✦ the storybook worlds</span>
+          <h2>Three little worlds to visit</h2>
+          <p>Each quiz has 10 pages and four possible results.</p>
+        </div>
+
+        <div class="world-grid">
+          <article class="card world-card theme-pink reveal">
+            <div class="world-top">
+              <span class="world-icon" aria-hidden="true">🍡</span>
+              <h3>Mochi Village</h3>
+            </div>
+            <p>Spend one sweet day as a mochi and discover your flavor.</p>
+            <ul class="world-results" aria-label="Possible results">
+              <li class="tag">Strawberry</li>
+              <li class="tag">Matcha</li>
+              <li class="tag">Vanilla</li>
+              <li class="tag">Taro</li>
+            </ul>
+            <a href="quiz.html?quiz=mochi" class="quiz-card-link">Visit Mochi Village →</a>
+          </article>
+
+          <article class="card world-card theme-sky reveal">
+            <div class="world-top">
+              <span class="world-icon" aria-hidden="true">☁️</span>
+              <h3>Cloud Town</h3>
+            </div>
+            <p>Float above the town for a day and find your cloud mood.</p>
+            <ul class="world-results" aria-label="Possible results">
+              <li class="tag">Sunny</li>
+              <li class="tag">Rainbow</li>
+              <li class="tag">Drizzle</li>
+              <li class="tag">Sleepy</li>
+            </ul>
+            <a href="quiz.html?quiz=cloud" class="quiz-card-link">Visit Cloud Town →</a>
+          </article>
+
+          <article class="card world-card theme-lavender reveal">
+            <div class="world-top">
+              <span class="world-icon" aria-hidden="true">🐾</span>
+              <h3>Café Koneko</h3>
+            </div>
+            <p>Spend an afternoon at a cat café and see which kitten picks you.</p>
+            <ul class="world-results" aria-label="Possible results">
+              <li class="tag">Mango</li>
+              <li class="tag">Skye</li>
+              <li class="tag">John</li>
+              <li class="tag">Luna</li>
+            </ul>
+            <a href="quiz.html?quiz=kitten" class="quiz-card-link">Visit Café Koneko →</a>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== FAQ =====================
+         <details> and <summary> are built-in HTML: clicking the question
+         opens and closes the answer, with no JavaScript needed. -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="eyebrow">✧ questions</span>
+          <h2>Questions &amp; answers</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details class="faq-item">
+            <summary>How is my result chosen?</summary>
+            <p>
+              Every page has four answers, and each answer belongs to one result.
+              Choosing an answer gives that result 1 point. After 10 pages, the result
+              with the most points is yours!
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if two results tie?</summary>
+            <p>
+              Then you're extra special! You'll see both results side by side, and Mochi
+              will celebrate with you. A three-way tie shows all three.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I change my answers?</summary>
+            <p>
+              Yes. Press "Back" to return to an earlier page and pick something else.
+              Your new answer replaces the old one, so nothing is ever counted twice.
+              On the first page, "Back" takes you to the homepage.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is my information saved anywhere?</summary>
+            <p>
+              No. Everything happens right in your browser. Your answers are never sent
+              or stored, and they disappear when you leave the page.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is this a real personality test?</summary>
+            <p>
+              Nope! Little You is just for fun. The results are cute little stories,
+              not scientific personality results.
+            </p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== BEHIND THE SCENES ===================== -->
+    <section class="section behind">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="eyebrow">✦ behind the scenes</span>
+          <h2>Made for Intro to Web Design</h2>
+          <p>
+            Little You was built as a final project for an introductory web design course,
+            using only the basic building blocks of the web.
+          </p>
+        </div>
+
+        <!-- ---------- Meet the maker ----------
+             A cartoon version of Shelly, drawn with SVG shapes.
+             about.css makes her blink, and she does a happy wiggle on hover. -->
+        <article class="card maker-card reveal">
+          <div class="maker-art">
+            <span class="maker-sparkle maker-sparkle-1" aria-hidden="true">♡</span>
+            <span class="maker-sparkle maker-sparkle-2" aria-hidden="true">✦</span>
+
+            <div class="maker-avatar">
+              <svg viewBox="0 0 200 200" role="img" aria-label="Cartoon drawing of Shelly with long black hair, black eyes, and a purple T-shirt">
+                <!-- long hair behind the shoulders -->
+                <path d="M54 94 C50 38 150 38 146 94 L156 182 Q100 196 44 182 Z" fill="#2e2635"/>
+                <!-- neck -->
+                <rect x="89" y="138" width="22" height="22" fill="#ffe2d0"/>
+                <!-- purple T-shirt -->
+                <path d="M38 202 C40 170 64 156 100 156 C136 156 160 170 162 202 Z"
+                      fill="#a98bdc" stroke="#5b4b7a" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M86 157 Q100 171 114 157" fill="#ffe2d0" stroke="#5b4b7a" stroke-width="3" stroke-linecap="round"/>
+                <!-- front strands of hair over the shoulders -->
+                <path d="M56 112 C50 146 52 170 60 190 L72 188 C66 162 66 136 68 112 Z" fill="#2e2635"/>
+                <path d="M144 112 C150 146 148 170 140 190 L128 188 C134 162 134 136 132 112 Z" fill="#2e2635"/>
+                <!-- face -->
+                <ellipse cx="100" cy="104" rx="43" ry="45" fill="#ffe2d0" stroke="#5b4b7a" stroke-width="4"/>
+                <!-- bangs -->
+                <path d="M55 102 C52 56 80 44 100 46 C120 44 148 56 145 102 C138 88 128 80 118 76 C114 86 104 92 90 94 C94 86 95 80 95 74 C80 80 64 90 55 102 Z"
+                      fill="#2e2635"/>
+                <!-- little pink hair clip -->
+                <circle cx="128" cy="66" r="6" fill="#f7b6cb" stroke="#5b4b7a" stroke-width="2.5"/>
+                <circle cx="138" cy="72" r="4.5" fill="#f7b6cb" stroke="#5b4b7a" stroke-width="2.5"/>
+                <!-- black eyes (they blink: see .maker-eyes in about.css) -->
+                <g class="maker-eyes">
+                  <ellipse cx="82" cy="112" rx="6.5" ry="8.5" fill="#2e2635"/>
+                  <ellipse cx="118" cy="112" rx="6.5" ry="8.5" fill="#2e2635"/>
+                  <circle cx="84.5" cy="108" r="2.4" fill="#fff"/>
+                  <circle cx="120.5" cy="108" r="2.4" fill="#fff"/>
+                </g>
+                <!-- blush and smile -->
+                <ellipse cx="69" cy="126" rx="8" ry="5" fill="#f7b6cb"/>
+                <ellipse cx="131" cy="126" rx="8" ry="5" fill="#f7b6cb"/>
+                <path d="M93 127 q7 7 14 0" stroke="#5b4b7a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="maker-text">
+            <span class="maker-hello">Hi, I'm Shelly Wu! ♡</span>
+            <ul class="maker-facts" aria-label="About Shelly">
+              <li class="tag">🎓 NYU sophomore</li>
+              <li class="tag">🧠 Psychology major</li>
+              <li class="tag">💻 Web design beginner</li>
+            </ul>
+            <p>
+              I'm a sophomore at NYU majoring in Psychology. I'm taking Intro to Web Design
+              in hopes of learning how websites are designed and built, and Little You is
+              my final project for the class.
+            </p>
+            <p>
+              The idea came from one of my psychology classes this year, where we studied
+              personality traits. I thought it would be fun to turn that into something
+              very cute: little storybook quizzes that help you meet the &ldquo;little you&rdquo;
+              inside.&nbsp;✿
+            </p>
+          </div>
+        </article>
+
+        <h3 class="tech-heading reveal">How Little You is built</h3>
+
+        <ul class="tech-grid">
+          <li class="tech-item theme-pink reveal">
+            <span class="tech-icon" aria-hidden="true">🧱</span>
+            <h3>HTML</h3>
+            <p>Three pages that hold the content and structure.</p>
+          </li>
+          <li class="tech-item theme-sky reveal">
+            <span class="tech-icon" aria-hidden="true">🎨</span>
+            <h3>CSS</h3>
+            <p>Grid, Flexbox, custom colors, and gentle animations.</p>
+          </li>
+          <li class="tech-item theme-matcha reveal">
+            <span class="tech-icon" aria-hidden="true">⚙️</span>
+            <h3>JavaScript</h3>
+            <p>The quiz engine, scoring, and Mochi's chatty personality.</p>
+          </li>
+          <li class="tech-item theme-lavender reveal">
+            <span class="tech-icon" aria-hidden="true">📱</span>
+            <h3>Responsive</h3>
+            <p>Designed to look sweet on phones, tablets, and desktops.</p>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== CALL TO ACTION ===================== -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="cta-deco cta-deco-left" aria-hidden="true">🐾</span>
+          <span class="cta-deco cta-deco-right" aria-hidden="true">🍡</span>
+          <h2>Ready to meet your little you?</h2>
+          <p>Pick a storybook and start reading. It only takes two minutes!&nbsp;♡</p>
+          <a href="quiz.html" class="btn btn-primary">Choose a quiz ✿</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">Little <span>You</span></a>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quiz.html">Quizzes</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <p class="footer-note">
+        Made with ♡ for Intro to Web Design · <span id="year"></span><br>
+        Just for fun, not a scientific test!
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ===================== MOCHI COMPANION =====================
+       Every so often Mochi slides in from the left or right edge, does one
+       cute action, and slides away (js/companion.js, css/companion.css).
+       The drawing holds every face and arm pose; classes like "for-heart"
+       say which action each piece belongs to. It is decoration only, so
+       screen readers skip it (aria-hidden). -->
+  <div class="companion from-left" id="companion" aria-hidden="true">
+    <div class="companion-slide">
+      <p class="companion-bubble" id="companion-bubble"></p>
+      <div class="companion-effects">
+        <span class="part for-heart fx-heart">♡</span>
+        <span class="part for-heart fx-heart">♡</span>
+        <span class="part for-heart fx-heart">♡</span>
+        <span class="part for-sleep fx-zzz">z</span>
+        <span class="part for-sleep fx-zzz">Z</span>
+        <span class="part for-sleep fx-zzz">z</span>
+        <span class="part for-jump fx-sparkle">✦</span>
+        <span class="part for-jump fx-sparkle">✦</span>
+        <span class="part for-jump fx-sparkle">✦</span>
+      </div>
+      <div class="companion-flip">
+        <div class="companion-art companion-mochi" id="companion-mochi">
+          <svg viewBox="0 0 200 200">
+            <!-- shadow, stem and leaves (same as the homepage Mochi) -->
+            <ellipse cx="100" cy="186" rx="58" ry="8" fill="#5b4b7a" opacity="0.08"/>
+            <path d="M100 58 C100 44 100 36 100 30" stroke="#8fb873" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="86" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(-25 86 32)"/>
+            <ellipse cx="114" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(25 114 32)"/>
+
+            <!-- body -->
+            <path d="M22 130 C22 82 58 58 100 58 C142 58 178 82 178 130 C178 168 144 180 100 180 C56 180 22 168 22 130 Z"
+                  fill="#ffffff" stroke="#5b4b7a" stroke-width="5"/>
+
+            <!-- ARMS: resting (peek, sleep) -->
+            <g class="part for-peek for-sleep" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M30 140 q-14 -4 -12 -18"/>
+              <path d="M170 140 q14 -4 12 -18"/>
+            </g>
+            <!-- ARMS: hands together making a heart (heart) -->
+            <g class="part for-heart">
+              <path d="M28 126 q14 32 58 36" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M172 126 q-14 32 -58 36" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path class="c-hand-heart" d="M100 176 C86 166 84 152 93 151 C97 151 100 154 100 157 C100 154 103 151 107 151 C116 152 114 166 100 176 Z"
+                    fill="#f7b6cb" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <!-- ARMS: stretched out for a hug (cuddle) -->
+            <g class="part for-cuddle" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path class="c-reach-arm c-left" d="M28 126 q-20 -6 -28 -30"/>
+              <path class="c-reach-arm c-right" d="M172 126 q20 -6 28 -30"/>
+            </g>
+            <!-- ARMS: both up, cheering (jump) -->
+            <g class="part for-jump" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M30 116 q-18 -10 -14 -36"/>
+              <path d="M170 116 q18 -10 14 -36"/>
+            </g>
+            <!-- ARMS: one resting, one waving (wave) -->
+            <g class="part for-wave" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M30 140 q-14 -4 -12 -18"/>
+              <path class="c-wave-arm" d="M171 120 q20 -8 18 -34"/>
+            </g>
+
+            <!-- EYES: open with sparkles (peek, cuddle) -->
+            <g class="part for-peek for-cuddle">
+              <ellipse cx="74" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <ellipse cx="126" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <circle cx="77" cy="114" r="3" fill="#fff"/>
+              <circle cx="129" cy="114" r="3" fill="#fff"/>
+              <circle cx="71" cy="122" r="1.6" fill="#fff"/>
+              <circle cx="123" cy="122" r="1.6" fill="#fff"/>
+            </g>
+            <!-- EYES: happy closed arcs ^ ^ (heart, jump, wave) -->
+            <g class="part for-heart for-jump for-wave" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M64 121 q10 -13 20 0"/>
+              <path d="M116 121 q10 -13 20 0"/>
+            </g>
+            <!-- EYES: sleeping (sleep) -->
+            <g class="part for-sleep" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M64 117 q10 8 20 0"/>
+              <path d="M116 117 q10 8 20 0"/>
+            </g>
+
+            <!-- CHEEKS: soft blush on every face... -->
+            <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+            <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+            <!-- ...and an extra-shy blush with little lines (wave, heart) -->
+            <g class="part for-wave for-heart">
+              <ellipse cx="54" cy="138" rx="16" ry="9" fill="#ec8fae" opacity="0.55"/>
+              <ellipse cx="146" cy="138" rx="16" ry="9" fill="#ec8fae" opacity="0.55"/>
+              <path d="M47 134 l-3 7 M55 134 l-3 7 M63 134 l-3 7 M139 134 l-3 7 M147 134 l-3 7 M155 134 l-3 7"
+                    stroke="#ec8fae" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- MOUTH: little "w" smile (heart, wave) -->
+            <path class="part for-heart for-wave" d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- MOUTH: big open smile (jump) -->
+            <g class="part for-jump">
+              <path d="M87 134 q13 20 26 0 Z" fill="#5b4b7a" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="100" cy="143" rx="6" ry="3.5" fill="#f7b6cb"/>
+            </g>
+            <!-- MOUTH: surprised little "o" (peek, cuddle) -->
+            <ellipse class="part for-peek for-cuddle" cx="100" cy="140" rx="6" ry="7" fill="#5b4b7a"/>
+            <!-- MOUTH: sleepy, with a sleep bubble (sleep) -->
+            <g class="part for-sleep">
+              <path d="M94 139 q6 4 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <circle class="c-sleep-bubble" cx="116" cy="140" r="6" fill="#e3f2fc" stroke="#b4dcf4" stroke-width="2.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/companion.js"></script>
+</body>
+</html>

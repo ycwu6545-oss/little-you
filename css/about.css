@@ -1,0 +1,565 @@
+/* ==========================================================
+   Little You — About Page Styles (about.html only)
+   ----------------------------------------------------------
+   1. Intro
+   2. A note from Mochi (stationery letter + talking Mochi)
+   3. Inspiration cards
+   4. Storybook world cards
+   5. FAQ (details / summary)
+   6. Behind the scenes (meet the maker + technology cards)
+   7. Responsive (tablet & desktop)
+   ========================================================== */
+
+
+/* ---------- 1. Intro ---------- */
+.about-hero {
+  padding: 2rem 0 1rem;
+}
+
+/* Phones: text on top, letter underneath */
+.about-hero-inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-hero-text h1 {
+  margin-bottom: 1rem;
+}
+
+.about-lead {
+  max-width: 34rem;
+  font-size: 1.05rem;
+}
+
+.about-lead + .about-lead {
+  margin-top: 0.75rem;
+}
+
+
+/* ---------- 2. A note from Mochi ---------- */
+
+/* A page of lined notepaper with a strip of washi tape on top */
+.letter {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 1.5rem;
+  text-align: center;
+  background-color: var(--white);
+  /* thin pink lines every 2rem, like notebook paper */
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(2rem - 1px),
+    var(--pink-light) calc(2rem - 1px) 2rem
+  );
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  transform: rotate(1deg);
+}
+
+/* The washi tape holding the note down */
+.letter::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  background-color: var(--matcha);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.45) 0 6px,
+    transparent 6px 12px
+  );
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.letter-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--pink-text);
+}
+
+.letter-text {
+  margin-top: 0.5rem;
+  line-height: 2rem; /* matches the lines on the paper */
+}
+
+.letter-sign {
+  font-weight: 700;
+  color: var(--purple-text);
+  text-align: right;
+}
+
+/* Mochi and the speech bubble.
+   main.js adds "is-happy" to the stage on hover or tap (makeMochiTalk). */
+.letter-mochi-stage {
+  position: relative;
+  margin-top: 3.25rem; /* leaves room above Mochi for the speech bubble */
+}
+
+/* Remove the normal button look */
+.letter-mochi {
+  display: block;
+  width: 110px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.letter-mochi svg {
+  width: 100%;
+  transform-origin: 50% 90%; /* squash from the bottom */
+}
+
+.letter-mochi-stage.is-happy .letter-mochi svg {
+  animation: bounce 0.8s ease;
+}
+
+/* Speech bubble: hidden until Mochi is happy */
+.letter-bubble {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 50%;
+  z-index: 2;
+  padding: 0.35rem 0.9rem;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+  background: var(--sky-light);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.6);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.letter-mochi-stage.is-happy .letter-bubble {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Little tail pointing down at Mochi */
+.letter-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  background: var(--sky-light);
+  border-right: 3px solid var(--purple-dark);
+  border-bottom: 3px solid var(--purple-dark);
+  transform: rotate(45deg);
+}
+
+
+/* ---------- 3. Inspiration cards ---------- */
+
+/* Phones: one column. auto-fit adds columns when there is room. */
+.inspo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+/* Phones: icon on the left, text on the right, to save space */
+.inspo-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem;
+}
+
+.inspo-card p {
+  grid-column: 2; /* the text sits under the heading, beside the icon */
+  line-height: 1.65;
+}
+
+/* Round pastel circle behind each emoji (color comes from .theme-*) */
+.inspo-icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 1.6rem;
+  background: var(--theme-light);
+  border: 2px dashed var(--theme);
+  border-radius: 50%;
+}
+
+.inspo-card h3 {
+  margin-bottom: 0.25rem;
+}
+
+
+/* ---------- 4. Storybook world cards ---------- */
+.worlds {
+  background: var(--white);
+  border-top: 2px dashed var(--lavender);
+  border-bottom: 2px dashed var(--lavender);
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.world-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--theme-light);
+}
+
+.world-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.world-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  font-size: 1.6rem;
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  border-radius: 50%;
+}
+
+/* The four results as little tags */
+.world-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.world-results .tag {
+  background: var(--white);
+}
+
+
+/* ---------- 5. FAQ ---------- */
+.faq {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+
+/* The question you click */
+.faq-item summary {
+  position: relative;
+  padding: 1rem 3.5rem 1rem 1.25rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+  cursor: pointer;
+  list-style: none; /* hide the default triangle */
+}
+
+/* Hide the default triangle in Safari too */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Our own round "+" button on the right */
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--purple-dark);
+  background: var(--pink-light);
+  border: 2px solid var(--purple-dark);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+/* When the answer is open, the "+" turns into an "×" */
+.faq-item[open] summary::after {
+  background: var(--sky-light);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-item summary:hover {
+  background: var(--cream);
+}
+
+/* The answer */
+.faq-item p {
+  padding: 0 1.25rem 1.1rem;
+  animation: reveal-up 0.35s ease;
+}
+
+
+/* ---------- 6. Behind the scenes ---------- */
+
+/* ----- Meet the maker ----- */
+
+/* Phones: drawing on top, text underneath */
+.maker-card {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  margin-bottom: 2.5rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+/* The maker card stays still on hover (no lift or tilt) */
+.maker-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-pop);
+}
+
+/* Holds the round portrait plus two floating sparkles */
+.maker-art {
+  position: relative;
+  width: 170px;
+}
+
+/* A round lavender "photo frame". overflow: hidden crops the T-shirt at the bottom. */
+.maker-avatar {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, var(--white), var(--lavender-light) 70%);
+  border: 3px solid var(--purple-dark);
+  border-radius: 50%;
+  box-shadow: var(--shadow-pop);
+}
+
+.maker-avatar svg {
+  display: block;
+  width: 100%;
+  margin-top: 8%;
+  transform-origin: 50% 100%;
+  /* a gentle side-to-side sway, like humming a song */
+  animation: maker-sway 5s ease-in-out infinite;
+}
+
+/* Happy wiggle when the visitor hovers over the drawing */
+.maker-art:hover .maker-avatar svg {
+  animation: wiggle 0.6s ease;
+}
+
+/* Blinking eyes: squash them flat for a moment every 4 seconds.
+   transform-box: fill-box makes each eye shrink around its own center. */
+.maker-eyes ellipse,
+.maker-eyes circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: maker-blink 4s infinite;
+}
+
+@keyframes maker-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+
+@keyframes maker-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+/* Floating sparkles around the portrait */
+.maker-sparkle {
+  position: absolute;
+  z-index: 1;
+  font-size: 1.4rem;
+  color: var(--pink-deep);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.maker-sparkle-1 { top: 2px;     right: 0; }
+.maker-sparkle-2 { bottom: 14px; left: -4px; color: var(--purple); animation-delay: 1.2s; }
+
+/* "Hi, I'm Shelly Wu!" on a strip of pink washi tape */
+.maker-hello {
+  display: inline-block;
+  padding: 0.35rem 1.4rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+  background-color: var(--pink);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.45) 0 6px,
+    transparent 6px 12px
+  );
+  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+  transform: rotate(-1.5deg);
+}
+
+.maker-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.9rem 0;
+  list-style: none;
+}
+
+.maker-text p + p {
+  margin-top: 0.75rem;
+}
+
+/* Small heading above the four technology cards */
+.tech-heading {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Phones: two small cards per row */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* minmax(0, …) lets a column shrink below its longest word */
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.tech-item {
+  padding: 1.1rem 0.9rem;
+  text-align: center;
+  background: var(--theme-light);
+  border: 2px dashed var(--theme);
+  border-radius: var(--radius);
+}
+
+.tech-icon {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.8rem;
+}
+
+.tech-item h3 {
+  font-size: 1.05rem;
+}
+
+.tech-item p {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* ---------- 7. Responsive (tablet & desktop) ---------- */
+/* Very narrow phones (under 360px): slimmer side padding in the tech cards,
+   so a long word like "Responsive" still fits inside its card */
+@media (max-width: 359px) {
+  .tech-item {
+    padding: 1rem 0.5rem;
+  }
+
+  .tech-item h3 {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .about-hero {
+    padding: 3.5rem 0 1rem;
+  }
+
+  .inspo-grid,
+  .world-grid {
+    gap: 2rem;
+  }
+
+  /* Inspiration cards: centered, with the icon on top */
+  .inspo-card {
+    display: block;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .inspo-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 0.75rem;
+    font-size: 2rem;
+  }
+
+  .inspo-card h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .world-card {
+    padding: 2rem;
+  }
+
+  /* Maker card: portrait on the left, text on the right */
+  .maker-card {
+    grid-template-columns: 220px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    justify-items: start;
+    margin-bottom: 3.5rem;
+    padding: 2.5rem;
+    text-align: left;
+  }
+
+  .maker-art {
+    width: 220px;
+  }
+
+  .maker-facts {
+    justify-content: flex-start;
+  }
+
+  .tech-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Four technology cards in one row */
+  .tech-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tech-item {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (min-width: 960px) {
+  /* Intro text on the left, Mochi's note on the right */
+  .about-hero-inner {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+  }
+
+  .about-hero {
+    padding: 4.5rem 0 2rem;
+  }
+}

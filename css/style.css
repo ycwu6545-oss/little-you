@@ -1,0 +1,703 @@
+/* ==========================================================
+   Little You — Shared Styles (used by every page)
+   ----------------------------------------------------------
+   1. Color & size variables
+   2. Reset & base
+   3. Typography
+   4. Layout helpers
+   5. Buttons
+   6. Header & navigation
+   7. Cards & tags (7b quiz cards, 7c call-to-action box)
+   8. Footer
+   9. Animations
+   10. Responsive (tablet & desktop)
+   ========================================================== */
+
+
+/* ---------- 1. Color & size variables ---------- */
+:root {
+  /* Main palette */
+  --pink:          #f7b6cb;
+  --pink-light:    #fde4ec;
+  --pink-deep:     #ec8fae;
+  --sky:           #b4dcf4;
+  --sky-light:     #e3f2fc;
+  --matcha:        #c3dca9;
+  --matcha-light:  #eaf4df;
+  --matcha-deep:   #8fb873;
+  --lavender:      #d8cdf3;
+  --lavender-light:#f1ecfc;
+  --purple:        #8e7ab5;   /* muted purple: accents   */
+  --purple-dark:   #5b4b7a;   /* muted purple: main text */
+
+  /* Neutrals */
+  --cream:  #fff8fb;
+  --white:  #ffffff;
+  --text:   var(--purple-dark);
+  --text-soft: #6e6189;      /* soft text: deep enough to read easily (4.5:1+ on every pastel) */
+
+  /* Text versions of the accent colors. The lighter --purple and --pink-deep
+     stay for borders and decorations; these deeper shades are for words, so
+     text is easy to read (at least 4.5:1 contrast on the pastel backgrounds). */
+  --purple-text: #6f5c99;
+  --pink-text:   #b84573;
+
+  /* Shapes & shadows */
+  --radius-sm: 12px;
+  --radius:    24px;
+  --radius-lg: 40px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 8px 24px rgba(142, 122, 181, 0.15);
+  --shadow-pop:  0 6px 0 rgba(142, 122, 181, 0.25);
+
+  /* Fonts */
+  /* Backup fonts are all rounded and come in a normal (non-bold) weight */
+  --font-main: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", ui-rounded, "Nunito", "Segoe UI", sans-serif;
+
+  /* Layout */
+  --max-width: 1120px;
+  --header-height: 72px;
+}
+
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-wrap: break-word; /* long words wrap instead of sticking out on small screens */
+  /* Soft cream background with a tiny polka-dot pattern */
+  background-color: var(--cream);
+  background-image: radial-gradient(var(--pink-light) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* pushes the footer to the bottom on short pages */
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--purple-text);
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* Visible focus ring for keyboard users */
+:focus-visible {
+  outline: 3px dashed var(--purple);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ---------- 3. Typography ---------- */
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--purple-dark);
+}
+
+/* clamp(smallest, preferred, largest): the heading grows with the screen width */
+h1 { font-size: clamp(1.9rem, 7vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 5vw, 2.4rem); }
+h3 { font-size: 1.25rem; }
+
+/* Body text is light (400) while headings are heavy (800).
+   This contrast creates a clear visual hierarchy. */
+p {
+  font-weight: 400;
+  color: var(--text-soft);
+  line-height: 1.8;
+}
+
+/* Small label above section headings, styled like a strip of
+   sky-blue washi tape (Japanese decorative paper tape) */
+.eyebrow {
+  display: inline-block;
+  padding: 0.3rem 1.4rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--purple-dark);
+  background-color: var(--sky);
+  /* soft diagonal stripes */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.45) 0 6px,
+    transparent 6px 12px
+  );
+  /* notched ends, like torn tape */
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  transform: rotate(-2deg);
+}
+
+/* Highlighted words inside a heading.
+   white-space: nowrap keeps "little you" together on one line. */
+.highlight {
+  white-space: nowrap;
+  color: var(--pink-text);
+  background: linear-gradient(transparent 62%, var(--pink-light) 62%);
+  padding: 0 0.15em;
+  border-radius: 6px;
+}
+
+
+/* ---------- 4. Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 2.75rem 0; /* smaller on phones, bigger on desktop (see section 10) */
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 1.75rem;
+}
+
+.section-header p {
+  margin-top: 0.5rem;
+}
+
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--purple-dark);
+  box-shadow: var(--shadow-pop);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Little "squish" when hovering and pressing */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 rgba(142, 122, 181, 0.25);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(142, 122, 181, 0.25);
+}
+
+.btn-primary {
+  background: var(--pink);
+  color: var(--purple-dark);
+}
+
+.btn-primary:hover {
+  background: var(--pink-deep);
+}
+
+.btn-secondary {
+  background: var(--sky-light); /* a touch of sky blue */
+  color: var(--purple-dark);
+}
+
+.btn-secondary:hover {
+  background: var(--sky);
+}
+
+
+/* ---------- 6. Header & navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 248, 251, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px dashed var(--sky);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+/* Logo: little mascot + site name */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+}
+
+.logo svg {
+  width: 42px;
+  height: 42px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover svg {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.logo span {
+  color: var(--pink-text);
+}
+
+/* Hamburger button (mobile only) */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 46px;
+  height: 46px;
+  padding: 0 11px;
+  background: var(--pink-light);
+  border: 2px solid var(--pink);
+  border-radius: 50%;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 3px;
+  background: var(--purple-dark);
+  border-radius: 3px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Turn the three lines into an "X" when the menu is open */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Mobile menu: hidden until .is-open is added by JavaScript */
+.nav-links {
+  position: absolute;
+  top: calc(var(--header-height) + 8px);
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--white);
+  border: 2px solid var(--pink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.nav-links.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Backup for when JavaScript can't run (it is blocked, or the page is shown
+   as a static preview). The hamburger needs JavaScript to open, so without it
+   we hide the hamburger and show the links in a row under the logo instead.
+   main.js adds the "js" class to <html>, so html:not(.js) means "no JavaScript". */
+html:not(.js) .nav {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: var(--header-height);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  row-gap: 0.4rem;
+}
+
+html:not(.js) .nav-toggle {
+  display: none;
+}
+
+html:not(.js) .nav-links {
+  position: static;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+html:not(.js) .nav-links a {
+  padding: 0.35rem 0.8rem;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  font-weight: 700;
+  color: var(--purple-dark);
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--lavender-light);
+}
+
+/* The page you are currently on */
+.nav-links a.active {
+  background: var(--pink-light);
+  color: var(--purple-dark); /* dark text on the pink pill, so it is easy to read */
+}
+
+
+/* ---------- 7. Cards & tags ---------- */
+.card {
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 12px 0 rgba(142, 122, 181, 0.25);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--purple-text);
+  background: var(--lavender-light);
+  border-radius: var(--radius-pill);
+}
+
+/* Color themes that any element can use */
+.theme-pink     { --theme: var(--pink);     --theme-light: var(--pink-light); }
+.theme-sky      { --theme: var(--sky);      --theme-light: var(--sky-light); }
+.theme-matcha   { --theme: var(--matcha);   --theme-light: var(--matcha-light); }
+.theme-lavender { --theme: var(--lavender); --theme-light: var(--lavender-light); }
+
+
+/* ---------- 7b. Quiz cards (homepage + quiz shelf) ---------- */
+.quiz-grid {
+  display: grid;
+  /* min(270px, 100%) stops cards from being wider than very small screens */
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.quiz-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Colored illustration panel at the top of each card.
+   --theme and --theme-light come from the .theme-* classes above */
+.quiz-card-art {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.7) 0 8px, transparent 9px),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.7) 0 6px, transparent 7px),
+    var(--theme-light);
+  border-bottom: 3px solid var(--purple-dark);
+}
+
+.quiz-card-art svg {
+  width: 88px;
+  height: 88px;
+}
+
+.quiz-card:hover .quiz-card-art svg {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+.quiz-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6rem;
+  padding: 1.25rem;
+}
+
+.quiz-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quiz-card-tags .tag:first-child {
+  background: var(--theme-light);
+  color: var(--purple-dark);
+}
+
+.quiz-card-link {
+  margin-top: auto; /* keeps links lined up at the bottom of each card */
+  align-self: flex-start;
+  padding: 0.5rem 1.2rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+  background: var(--theme);
+  border-radius: var(--radius-pill);
+  transition: transform 0.2s ease;
+}
+
+.quiz-card-link:hover {
+  transform: translateX(4px);
+}
+
+
+/* ---------- 7c. Call-to-action box (homepage + About page) ---------- */
+.cta-box {
+  position: relative;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--pink-light), var(--sky-light));
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+
+.cta-box p {
+  margin: 0.75rem 0 1.5rem;
+}
+
+/* Decorations are hidden on phones to keep things clean */
+.cta-deco {
+  display: none;
+}
+
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  padding: 2rem 0 1.5rem;
+  background: var(--lavender-light);
+  border-top: 3px dashed var(--lavender);
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-links a {
+  font-weight: 700;
+}
+
+.footer-links a:hover {
+  color: var(--pink-text);
+}
+
+.footer-note {
+  font-size: 0.9rem;
+}
+
+
+/* ---------- 9. Animations ---------- */
+
+/* Gentle up-and-down float (mascots, sparkles) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* Twinkling sparkles */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  50%      { opacity: 1;   transform: scale(1.1) rotate(20deg); }
+}
+
+/* Soft wobble on hover */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-6deg); }
+  75%      { transform: rotate(6deg); }
+}
+
+/* Squishy mochi bounce: squash, jump up, land, settle */
+@keyframes bounce {
+  0%   { transform: translateY(0)     scale(1, 1); }
+  20%  { transform: translateY(0)     scale(1.08, 0.92); }
+  45%  { transform: translateY(-26px) scale(0.95, 1.05); }
+  70%  { transform: translateY(0)     scale(1.06, 0.94); }
+  85%  { transform: translateY(-6px)  scale(1, 1); }
+  100% { transform: translateY(0)     scale(1, 1); }
+}
+
+/* Fade up from below */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Elements with .reveal fade up when scrolled into view (see main.js).
+   We use an animation (not a transition) so hover effects on cards stay quick.
+   The "js" class is added by main.js, so content stays visible if JavaScript is off. */
+.js .reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  animation: reveal-up 0.7s ease backwards;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+  }
+}
+
+
+/* ---------- 10. Responsive (tablet & desktop) ---------- */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .section {
+    padding: 6rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .btn {
+    padding: 0.9rem 1.8rem;
+  }
+
+  /* Bigger quiz card pictures on tablets and desktops */
+  .quiz-grid {
+    gap: 2rem;
+  }
+
+  .quiz-card-art {
+    height: 170px;
+  }
+
+  .quiz-card-art svg {
+    width: 110px;
+    height: 110px;
+  }
+
+  .quiz-card-body {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  /* Show the normal menu and hide the hamburger */
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    position: static;
+    flex-direction: row;
+    gap: 0.25rem;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .site-footer {
+    padding: 3rem 0 2rem;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  /* Roomier call-to-action box with two floating decorations */
+  .cta-box {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .cta-deco {
+    display: block;
+    position: absolute;
+    top: calc(50% - 1.75rem);
+    font-size: 3.5rem;
+    opacity: 0.85;
+  }
+
+  .cta-deco-left  { left: 2.5rem; }
+  .cta-deco-right { right: 2.5rem; }
+}

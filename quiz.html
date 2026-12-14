@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Little You quizzes: storybook-style personality quizzes, just for fun.">
+  <title>Quizzes | Little You</title>
+
+  <!-- Tab icon: Mochi's face (SVG for modern browsers, PNG as a backup and for phone home screens) -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="180x180">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Rounded Japanese-style font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared styles first, then styles just for this page -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/companion.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="Little You home">
+        <!-- Small mochi mascot used as the logo -->
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 22 C50 14 50 10 50 8" stroke="#8fb873" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="42" cy="12" rx="8" ry="4.5" fill="#c3dca9" transform="rotate(-25 42 12)"/>
+          <ellipse cx="58" cy="12" rx="8" ry="4.5" fill="#c3dca9" transform="rotate(25 58 12)"/>
+          <ellipse cx="50" cy="60" rx="42" ry="36" fill="#fff" stroke="#5b4b7a" stroke-width="4"/>
+          <circle cx="37" cy="58" r="4.5" fill="#5b4b7a"/>
+          <circle cx="63" cy="58" r="4.5" fill="#5b4b7a"/>
+          <ellipse cx="27" cy="68" rx="6" ry="3.5" fill="#f7b6cb"/>
+          <ellipse cx="73" cy="68" rx="6" ry="3.5" fill="#f7b6cb"/>
+          <path d="M44 67 q3 4 6 0 q3 4 6 0" stroke="#5b4b7a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+        Little <span>You</span>
+      </a>
+
+      <!-- Hamburger button: only visible on small screens -->
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quiz.html" class="active" aria-current="page">Quizzes</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- =========================================================
+         SCREEN 1: THE STORYBOOK SHELF (list of quizzes)
+         Shown when the page opens without a quiz in the address,
+         for example "quiz.html". quiz.js shows and hides screens.
+         ========================================================= -->
+    <section class="quiz-screen section" id="shelf-screen">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow">✦ the storybook shelf</span>
+          <h2>Choose a storybook</h2>
+          <p>Each quiz is a tiny story. Read along, tap your answers, and meet the little you at the end!</p>
+        </div>
+
+        <div class="quiz-grid">
+
+          <!-- Quiz 1: available -->
+          <article class="card quiz-card theme-pink">
+            <div class="quiz-card-art">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <!-- strawberry on top -->
+                <path d="M40 22 Q50 17 60 22 Q60 33 50 39 Q40 33 40 22 Z" fill="#f47a9a" stroke="#5b4b7a" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M41 22 l4 -6 l5 4 l5 -4 l4 6 Z" fill="#c3dca9" stroke="#5b4b7a" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="46" cy="27" r="1.2" fill="#fff"/>
+                <circle cx="54" cy="27" r="1.2" fill="#fff"/>
+                <circle cx="50" cy="32" r="1.2" fill="#fff"/>
+                <!-- mochi body -->
+                <path d="M12 66 C12 47 29 38 50 38 C71 38 88 47 88 66 C88 82 71 88 50 88 C29 88 12 82 12 66 Z"
+                      fill="#fbc4d4" stroke="#5b4b7a" stroke-width="3"/>
+                <circle cx="38" cy="62" r="3.5" fill="#5b4b7a"/>
+                <circle cx="62" cy="62" r="3.5" fill="#5b4b7a"/>
+                <ellipse cx="29" cy="71" rx="5" ry="3" fill="#f47a9a" opacity="0.6"/>
+                <ellipse cx="71" cy="71" rx="5" ry="3" fill="#f47a9a" opacity="0.6"/>
+                <path d="M45 70 q2.5 3.5 5 0 q2.5 3.5 5 0" stroke="#5b4b7a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="quiz-card-body">
+              <div class="quiz-card-tags">
+                <span class="tag">🍡 sweets</span>
+                <span class="tag">10 pages</span>
+              </div>
+              <h3>Which Mochi Are You?</h3>
+              <p>Spend one sweet day in Mochi Village and find out if you're strawberry, matcha, vanilla, or taro.</p>
+              <a href="quiz.html?quiz=mochi" class="quiz-card-link">Start reading →</a>
+            </div>
+          </article>
+
+          <!-- Quiz 2: available -->
+          <article class="card quiz-card theme-sky">
+            <div class="quiz-card-art">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M24 70 a16 16 0 0 1 2 -32 a22 22 0 0 1 42 -6 a18 18 0 0 1 10 38 z"
+                      fill="#fff" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="42" cy="52" r="2.5" fill="#5b4b7a"/>
+                <circle cx="60" cy="52" r="2.5" fill="#5b4b7a"/>
+                <ellipse cx="35" cy="59" rx="4" ry="2.5" fill="#f7b6cb"/>
+                <ellipse cx="67" cy="59" rx="4" ry="2.5" fill="#f7b6cb"/>
+                <path d="M48 58 q3 3 6 0" stroke="#5b4b7a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M36 80 l-3 8 M50 80 l-3 8 M64 80 l-3 8" stroke="#8ec5ea" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="quiz-card-body">
+              <div class="quiz-card-tags">
+                <span class="tag">☁️ dreamy</span>
+                <span class="tag">10 pages</span>
+              </div>
+              <h3>What Kind of Cloud Is Your Mood?</h3>
+              <p>Float over Cloud Town for a day and find out if you're sunny, rainbow, drizzle, or sleepy.</p>
+              <a href="quiz.html?quiz=cloud" class="quiz-card-link">Start reading →</a>
+            </div>
+          </article>
+
+          <!-- Quiz 3: available -->
+          <article class="card quiz-card theme-lavender">
+            <div class="quiz-card-art">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <polygon points="24,40 28,14 46,30" fill="#d8cdf3" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="76,40 72,14 54,30" fill="#d8cdf3" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="50" cy="56" rx="32" ry="28" fill="#d8cdf3" stroke="#5b4b7a" stroke-width="3"/>
+                <circle cx="39" cy="54" r="3" fill="#5b4b7a"/>
+                <circle cx="61" cy="54" r="3" fill="#5b4b7a"/>
+                <ellipse cx="31" cy="63" rx="4.5" ry="2.5" fill="#f7b6cb"/>
+                <ellipse cx="69" cy="63" rx="4.5" ry="2.5" fill="#f7b6cb"/>
+                <path d="M46 61 q2 3 4 0 q2 3 4 0" stroke="#5b4b7a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M14 56 h12 M14 63 l12 -2 M86 56 h-12 M86 63 l-12 -2" stroke="#5b4b7a" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="quiz-card-body">
+              <div class="quiz-card-tags">
+                <span class="tag">🐾 animals</span>
+                <span class="tag">10 pages</span>
+              </div>
+              <h3>Which Café Kitten Would Adopt You?</h3>
+              <p>Spend an afternoon at Café Koneko and see whether Mango, Skye, John, or Luna picks you.</p>
+              <a href="quiz.html?quiz=kitten" class="quiz-card-link">Start reading →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SCREEN 2: THE QUESTION PAGE (one question at a time)
+         quiz.js fills in the title, text, and answer cards.
+         ========================================================= -->
+    <section class="quiz-screen" id="question-screen" hidden>
+      <div class="container quiz-container">
+
+        <!-- Quiz name, progress bar, and page counter -->
+        <div class="quiz-top">
+          <p class="quiz-name" id="quiz-name"></p>
+          <div class="progress-row">
+            <div class="progress" id="progress" role="progressbar"
+                 aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="page-counter" id="page-counter">Page 1 of 10</span>
+          </div>
+        </div>
+
+        <!-- The storybook page -->
+        <article class="book-page" id="book-page">
+          <span class="bookmark" aria-hidden="true"></span>
+          <div class="scene-icon" id="scene-icon" aria-hidden="true"></div>
+          <h2 class="scene-title" id="scene-title" tabindex="-1"></h2>
+          <p class="scene-text" id="scene-text"></p>
+
+          <!-- The four answer cards are added here by quiz.js -->
+          <div class="answer-grid" id="answer-grid"></div>
+        </article>
+
+        <!-- Back and Next buttons -->
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-secondary" id="back-button">← Back</button>
+          <button type="button" class="btn btn-primary" id="next-button">Next →</button>
+        </div>
+
+      </div>
+
+      <!-- Big reading buddy: a large Mochi that sits in the empty space beside
+           the storybook page on wide screens (1200px and up; hidden on smaller ones).
+           quiz.js makes it bounce and say a random positive message on each new page.
+           It is decoration, so screen readers skip it (aria-hidden). -->
+      <div class="quiz-buddy" id="quiz-buddy" data-face="calm" aria-hidden="true">
+        <p class="quiz-buddy-bubble" id="quiz-buddy-bubble"></p>
+        <div class="quiz-buddy-mochi" id="quiz-buddy-mochi">
+          <svg viewBox="0 0 200 200">
+            <ellipse cx="100" cy="186" rx="58" ry="8" fill="#5b4b7a" opacity="0.08"/>
+            <path d="M100 58 C100 44 100 36 100 30" stroke="#8fb873" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="86" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(-25 86 32)"/>
+            <ellipse cx="114" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(25 114 32)"/>
+            <path d="M22 130 C22 82 58 58 100 58 C142 58 178 82 178 130 C178 168 144 180 100 180 C56 180 22 168 22 130 Z"
+                  fill="#ffffff" stroke="#5b4b7a" stroke-width="5"/>
+            <path d="M30 140 q-14 -4 -12 -18" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M170 140 q14 -4 12 -18" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- FACES: quiz.js changes data-face on .quiz-buddy each time Mochi talks,
+                 and quiz.css shows only the matching face. "calm" is the resting face. -->
+            <!-- calm: the original face -->
+            <g class="buddy-face face-calm">
+              <ellipse cx="74" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <ellipse cx="126" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <circle cx="77" cy="114" r="3" fill="#fff"/>
+              <circle cx="129" cy="114" r="3" fill="#fff"/>
+              <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <path d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- happy: ^ ^ eyes and a big open smile -->
+            <g class="buddy-face face-happy">
+              <path d="M64 121 q10 -13 20 0 M116 121 q10 -13 20 0" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <path d="M87 134 q13 20 26 0 Z" fill="#5b4b7a" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="100" cy="143" rx="6" ry="3.5" fill="#f7b6cb"/>
+            </g>
+            <!-- sparkle: big shiny eyes and a little "o" of excitement -->
+            <g class="buddy-face face-sparkle">
+              <ellipse cx="74" cy="117" rx="10" ry="12" fill="#5b4b7a"/>
+              <ellipse cx="126" cy="117" rx="10" ry="12" fill="#5b4b7a"/>
+              <circle cx="78" cy="112" r="4" fill="#fff"/>
+              <circle cx="130" cy="112" r="4" fill="#fff"/>
+              <circle cx="70" cy="122" r="2" fill="#fff"/>
+              <circle cx="122" cy="122" r="2" fill="#fff"/>
+              <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <ellipse cx="100" cy="141" rx="6" ry="7" fill="#5b4b7a"/>
+            </g>
+            <!-- wink: one eye closed and a cheeky tongue -->
+            <g class="buddy-face face-wink">
+              <ellipse cx="74" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <circle cx="77" cy="114" r="3" fill="#fff"/>
+              <path d="M116 121 q10 -13 20 0" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <path d="M88 136 q12 10 24 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M101 140 q5 9 10 0" fill="#ec8fae" stroke="#5b4b7a" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <!-- shy: happy eyes and a big pink blush -->
+            <g class="buddy-face face-shy">
+              <path d="M64 121 q10 -13 20 0 M116 121 q10 -13 20 0" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="54" cy="138" rx="16" ry="9" fill="#ec8fae" opacity="0.7"/>
+              <ellipse cx="146" cy="138" rx="16" ry="9" fill="#ec8fae" opacity="0.7"/>
+              <path d="M47 134 l-3 7 M55 134 l-3 7 M63 134 l-3 7 M139 134 l-3 7 M147 134 l-3 7 M155 134 l-3 7"
+                    stroke="#ec8fae" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- love: heart-shaped eyes -->
+            <g class="buddy-face face-love">
+              <path d="M74 128 C64 121 62 111 69 110 C72 110 74 112 74 114 C74 112 76 110 79 110 C86 111 84 121 74 128 Z
+                       M126 128 C116 121 114 111 121 110 C124 110 126 112 126 114 C126 112 128 110 131 110 C138 111 136 121 126 128 Z"
+                    fill="#ec8fae" stroke="#5b4b7a" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+              <path d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+        <p class="quiz-buddy-name">Mochi ♡</p>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SCREEN 3: THE RESULT
+         ========================================================= -->
+    <section class="quiz-screen section" id="result-screen" hidden>
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow">✦ the end ♡</span>
+          <h2 id="result-heading" tabindex="-1">You are…</h2>
+          <p id="result-intro"></p>
+        </div>
+
+        <!-- One, two, or three result cards are added here by quiz.js -->
+        <div class="result-grid" id="result-cards"></div>
+
+        <div class="result-buttons">
+          <button type="button" class="btn btn-primary" id="retake-button">Retake quiz ↻</button>
+          <a href="quiz.html" class="btn btn-secondary">Back to quizzes</a>
+        </div>
+
+        <p class="disclaimer">Just for fun! This quiz is not a scientific personality test.</p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================== MOCHI POP-UP =====================
+       Slides up from the bottom corner with a message.
+       aria-live lets screen readers read the new message. -->
+  <div class="mochi-pop" id="mochi-pop" aria-live="polite">
+    <p class="mochi-pop-bubble" id="mochi-pop-text"></p>
+    <svg class="mochi-pop-mascot" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M100 58 C100 44 100 36 100 30" stroke="#8fb873" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <ellipse cx="86" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(-25 86 32)"/>
+      <ellipse cx="114" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(25 114 32)"/>
+      <path d="M22 130 C22 82 58 58 100 58 C142 58 178 82 178 130 C178 168 144 180 100 180 C56 180 22 168 22 130 Z"
+            fill="#ffffff" stroke="#5b4b7a" stroke-width="7"/>
+      <ellipse cx="74" cy="118" rx="9" ry="11" fill="#5b4b7a"/>
+      <ellipse cx="126" cy="118" rx="9" ry="11" fill="#5b4b7a"/>
+      <circle cx="77" cy="114" r="3.5" fill="#fff"/>
+      <circle cx="129" cy="114" r="3.5" fill="#fff"/>
+      <ellipse cx="54" cy="138" rx="13" ry="8" fill="#f7b6cb"/>
+      <ellipse cx="146" cy="138" rx="13" ry="8" fill="#f7b6cb"/>
+      <path d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">Little <span>You</span></a>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="quiz.html">Quizzes</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <p class="footer-note">
+        Made with ♡ for Intro to Web Design · <span id="year"></span><br>
+        Just for fun, not a scientific test!
+      </p>
+    </div>
+  </footer>
+
+  <!-- Shared script, then the quiz content, then the quiz engine -->
+
+  <!-- ===================== MOCHI COMPANION =====================
+       Every so often Mochi slides in from the left or right edge, does one
+       cute action, and slides away (js/companion.js, css/companion.css).
+       The drawing holds every face and arm pose; classes like "for-heart"
+       say which action each piece belongs to. It is decoration only, so
+       screen readers skip it (aria-hidden). -->
+  <div class="companion from-left" id="companion" aria-hidden="true">
+    <div class="companion-slide">
+      <p class="companion-bubble" id="companion-bubble"></p>
+      <div class="companion-effects">
+        <span class="part for-heart fx-heart">♡</span>
+        <span class="part for-heart fx-heart">♡</span>
+        <span class="part for-heart fx-heart">♡</span>
+        <span class="part for-sleep fx-zzz">z</span>
+        <span class="part for-sleep fx-zzz">Z</span>
+        <span class="part for-sleep fx-zzz">z</span>
+        <span class="part for-jump fx-sparkle">✦</span>
+        <span class="part for-jump fx-sparkle">✦</span>
+        <span class="part for-jump fx-sparkle">✦</span>
+      </div>
+      <div class="companion-flip">
+        <div class="companion-art companion-mochi" id="companion-mochi">
+          <svg viewBox="0 0 200 200">
+            <!-- shadow, stem and leaves (same as the homepage Mochi) -->
+            <ellipse cx="100" cy="186" rx="58" ry="8" fill="#5b4b7a" opacity="0.08"/>
+            <path d="M100 58 C100 44 100 36 100 30" stroke="#8fb873" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="86" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(-25 86 32)"/>
+            <ellipse cx="114" cy="32" rx="15" ry="8" fill="#c3dca9" stroke="#8fb873" stroke-width="3" transform="rotate(25 114 32)"/>
+
+            <!-- body -->
+            <path d="M22 130 C22 82 58 58 100 58 C142 58 178 82 178 130 C178 168 144 180 100 180 C56 180 22 168 22 130 Z"
+                  fill="#ffffff" stroke="#5b4b7a" stroke-width="5"/>
+
+            <!-- ARMS: resting (peek, sleep) -->
+            <g class="part for-peek for-sleep" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M30 140 q-14 -4 -12 -18"/>
+              <path d="M170 140 q14 -4 12 -18"/>
+            </g>
+            <!-- ARMS: hands together making a heart (heart) -->
+            <g class="part for-heart">
+              <path d="M28 126 q14 32 58 36" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M172 126 q-14 32 -58 36" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path class="c-hand-heart" d="M100 176 C86 166 84 152 93 151 C97 151 100 154 100 157 C100 154 103 151 107 151 C116 152 114 166 100 176 Z"
+                    fill="#f7b6cb" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <!-- ARMS: stretched out for a hug (cuddle) -->
+            <g class="part for-cuddle" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path class="c-reach-arm c-left" d="M28 126 q-20 -6 -28 -30"/>
+              <path class="c-reach-arm c-right" d="M172 126 q20 -6 28 -30"/>
+            </g>
+            <!-- ARMS: both up, cheering (jump) -->
+            <g class="part for-jump" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M30 116 q-18 -10 -14 -36"/>
+              <path d="M170 116 q18 -10 14 -36"/>
+            </g>
+            <!-- ARMS: one resting, one waving (wave) -->
+            <g class="part for-wave" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M30 140 q-14 -4 -12 -18"/>
+              <path class="c-wave-arm" d="M171 120 q20 -8 18 -34"/>
+            </g>
+
+            <!-- EYES: open with sparkles (peek, cuddle) -->
+            <g class="part for-peek for-cuddle">
+              <ellipse cx="74" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <ellipse cx="126" cy="118" rx="8" ry="10" fill="#5b4b7a"/>
+              <circle cx="77" cy="114" r="3" fill="#fff"/>
+              <circle cx="129" cy="114" r="3" fill="#fff"/>
+              <circle cx="71" cy="122" r="1.6" fill="#fff"/>
+              <circle cx="123" cy="122" r="1.6" fill="#fff"/>
+            </g>
+            <!-- EYES: happy closed arcs ^ ^ (heart, jump, wave) -->
+            <g class="part for-heart for-jump for-wave" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M64 121 q10 -13 20 0"/>
+              <path d="M116 121 q10 -13 20 0"/>
+            </g>
+            <!-- EYES: sleeping (sleep) -->
+            <g class="part for-sleep" stroke="#5b4b7a" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M64 117 q10 8 20 0"/>
+              <path d="M116 117 q10 8 20 0"/>
+            </g>
+
+            <!-- CHEEKS: soft blush on every face... -->
+            <ellipse cx="54" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+            <ellipse cx="146" cy="138" rx="12" ry="7" fill="#f7b6cb"/>
+            <!-- ...and an extra-shy blush with little lines (wave, heart) -->
+            <g class="part for-wave for-heart">
+              <ellipse cx="54" cy="138" rx="16" ry="9" fill="#ec8fae" opacity="0.55"/>
+              <ellipse cx="146" cy="138" rx="16" ry="9" fill="#ec8fae" opacity="0.55"/>
+              <path d="M47 134 l-3 7 M55 134 l-3 7 M63 134 l-3 7 M139 134 l-3 7 M147 134 l-3 7 M155 134 l-3 7"
+                    stroke="#ec8fae" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- MOUTH: little "w" smile (heart, wave) -->
+            <path class="part for-heart for-wave" d="M88 136 q6 8 12 0 q6 8 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- MOUTH: big open smile (jump) -->
+            <g class="part for-jump">
+              <path d="M87 134 q13 20 26 0 Z" fill="#5b4b7a" stroke="#5b4b7a" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="100" cy="143" rx="6" ry="3.5" fill="#f7b6cb"/>
+            </g>
+            <!-- MOUTH: surprised little "o" (peek, cuddle) -->
+            <ellipse class="part for-peek for-cuddle" cx="100" cy="140" rx="6" ry="7" fill="#5b4b7a"/>
+            <!-- MOUTH: sleepy, with a sleep bubble (sleep) -->
+            <g class="part for-sleep">
+              <path d="M94 139 q6 4 12 0" stroke="#5b4b7a" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <circle class="c-sleep-bubble" cx="116" cy="140" r="6" fill="#e3f2fc" stroke="#b4dcf4" stroke-width="2.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/companion.js"></script>
+</body>
+</html>

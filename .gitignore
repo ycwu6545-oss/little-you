@@ -1,0 +1,6 @@
+# macOS folder files
+.DS_Store
+
+# Local editor and tool settings (not part of the website)
+.claude/
+.vscode/

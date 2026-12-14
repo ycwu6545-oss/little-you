@@ -1,0 +1,665 @@
+/* ==========================================================
+   Little You — Quiz Page Styles (quiz.html only)
+   ----------------------------------------------------------
+   1. Screens & shared quiz bits
+   2. Storybook shelf
+   3. Progress bar & page counter
+   4. The storybook page
+   5. Answer cards
+   6. Back / Next buttons
+   7. Result screen
+   8. Mochi pop-up (8b: big reading buddy on wide screens)
+   9. Responsive (small phones, tablet & desktop)
+   ========================================================== */
+
+
+/* ---------- 1. Screens & shared quiz bits ---------- */
+
+/* The "hidden" attribute hides a screen. This rule makes sure
+   no other CSS can accidentally show it again. */
+[hidden] {
+  display: none !important;
+}
+
+/* Each screen gently fades in when quiz.js shows it */
+.quiz-screen {
+  animation: screen-in 0.4s ease;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Disabled buttons look faded and don't "squish" */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-pop);
+}
+
+
+/* ---------- 2. Storybook shelf ---------- */
+/* The shelf reuses the quiz cards from style.css (section 7b), so it needs no extra styles here. */
+
+/* ---------- 3. Progress bar & page counter ---------- */
+.quiz-container {
+  max-width: 760px;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.quiz-top {
+  margin-bottom: 0.75rem;
+}
+
+.quiz-name {
+  margin-bottom: 0.4rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--purple-text);
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The empty "track" of the progress bar */
+.progress {
+  flex: 1;
+  height: 14px;
+  background: var(--white);
+  border: 2px solid var(--purple-dark);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+/* The colored part. quiz.js changes its width (10%, 20%, ...) */
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--sky));
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.page-counter {
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--purple-dark);
+}
+
+
+/* ---------- 4. The storybook page ---------- */
+.book-page {
+  position: relative;
+  padding: 1.25rem 0.9rem 1.1rem;
+  text-align: center;
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  /* used for the fade between questions */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Dashed inner border, like the edge of a stationery card */
+.book-page::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2px dashed var(--pink-light);
+  border-radius: 32px;
+  pointer-events: none;
+}
+
+/* quiz.js adds this class to fade the page out, then removes it to fade in */
+.book-page.is-fading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Little pink ribbon bookmark at the top of the page */
+.bookmark {
+  position: absolute;
+  top: -3px;
+  right: 1.75rem;
+  width: 20px;
+  height: 38px;
+  background: var(--pink-deep);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+
+.scene-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 0.4rem;
+  font-size: 1.6rem;
+  background: var(--sky-light);
+  border-radius: 50%;
+}
+
+.scene-title {
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  outline: none; /* focused by quiz.js for screen readers; no visible ring needed */
+}
+
+/* The question sentence: a darker purple than normal paragraphs,
+   so it is easier to read (about 6:1 contrast on white) */
+.scene-text {
+  color: #67588a;
+  font-weight: 500;
+  max-width: 32rem;
+  margin: 0.35rem auto 1.1rem;
+}
+
+
+/* ---------- 5. Answer cards ---------- */
+
+/* Phones (and up): a 2-by-2 grid of compact cards */
+.answer-grid {
+  position: relative; /* sits above the dashed border */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.answer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--purple-dark);
+  background: var(--card-color);
+  border: 2px solid var(--lavender);
+  border-radius: var(--radius);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Each card gets its own pastel color */
+.answer-card:nth-child(1) { --card-color: var(--pink-light); }
+.answer-card:nth-child(2) { --card-color: var(--sky-light); }
+.answer-card:nth-child(3) { --card-color: var(--matcha-light); }
+.answer-card:nth-child(4) { --card-color: var(--lavender-light); }
+
+.answer-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+}
+
+/* The chosen answer: thick outline, pop shadow, and a little heart badge */
+.answer-card.is-selected {
+  border: 3px solid var(--purple-dark);
+  box-shadow: var(--shadow-pop);
+}
+
+.answer-card.is-selected::after {
+  content: "♡";
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--pink-deep);
+  border: 2px solid var(--purple-dark);
+  border-radius: 50%;
+}
+
+/* The illustration: a big emoji in a white circle */
+.answer-emoji {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+}
+
+
+/* ---------- 6. Back / Next buttons ---------- */
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+
+/* ---------- 7. Result screen ---------- */
+
+/* Cards sit side by side when there is a tie (2 or 3 results) */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Only one result: keep the card narrow and centered */
+.result-grid.is-single {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+}
+
+.result-card:hover {
+  transform: none; /* result cards stay still */
+}
+
+/* Holds the talking mochi and its speech bubble.
+   The top margin leaves room for the bubble above the mochi. */
+.result-character-stage {
+  position: relative;
+  margin-top: 1.25rem;
+}
+
+/* The mochi drawing: same shape for every result, different color.
+   It is a <button>, so we remove the normal button look. */
+.result-character {
+  position: relative;
+  display: block;
+  width: 120px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: float 4s ease-in-out infinite; /* gentle float, all the time */
+}
+
+/* Inner wrapper that bounces when the mochi talks */
+.result-character-bounce {
+  position: relative;
+  display: block;
+  transform-origin: 50% 90%;
+}
+
+.result-character-stage.is-happy .result-character-bounce {
+  animation: bounce 0.8s ease;
+}
+
+/* Speech bubble: hidden until the mochi talks (same idea as the homepage) */
+.result-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 2;
+  padding: 0.35rem 0.9rem;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+  background: var(--sky-light);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.6);
+  transform-origin: bottom center;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.result-character-stage.is-happy .result-bubble {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Little tail pointing down at the mochi */
+.result-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--sky-light);
+  border-right: 3px solid var(--purple-dark);
+  border-bottom: 3px solid var(--purple-dark);
+  transform: rotate(45deg);
+}
+
+.result-character .character-body {
+  fill: var(--character-color); /* set by quiz.js from the result's color */
+}
+
+.result-topping {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+}
+
+.result-nickname {
+  font-weight: 700;
+  color: var(--pink-text);
+}
+
+.result-traits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.result-tip {
+  width: 100%;
+  margin-top: auto;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  background: var(--sky-light);
+  border: 2px dashed var(--sky);
+  border-radius: var(--radius-sm);
+}
+
+.result-tip strong {
+  color: var(--purple-dark);
+}
+
+.result-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.disclaimer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+
+/* ---------- 8. Mochi pop-up ---------- */
+
+/* Phones: Mochi drops in near the TOP of the screen (just under the
+   header), so it never covers the Back / Next buttons at the bottom.
+   Hidden until quiz.js adds "is-visible". */
+.mochi-pop {
+  position: fixed;
+  top: calc(var(--header-height) + 0.5rem);
+  right: 0.75rem;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.mochi-pop.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto; /* tap Mochi to hide it early */
+  cursor: pointer;
+}
+
+.mochi-pop-mascot {
+  width: 56px;
+  transform-origin: 50% 90%;
+}
+
+/* One little bounce after Mochi pops up */
+.mochi-pop.is-visible .mochi-pop-mascot {
+  animation: bounce 0.8s ease 0.35s;
+}
+
+.mochi-pop-bubble {
+  max-width: 210px;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--purple-dark);
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  /* square top-right corner points toward Mochi */
+  border-radius: var(--radius) 4px var(--radius) var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+
+/* ---------- 8b. Big reading buddy (wide screens only) ---------- */
+
+/* Hidden on phones, tablets, and small laptops: there is no empty
+   space beside the storybook page there. Shown at 1200px+ (section 9). */
+.quiz-buddy {
+  display: none;
+}
+
+/* Mochi itself */
+.quiz-buddy-mochi {
+  /* gentle up-and-down float while waiting */
+  animation: float 4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.quiz-buddy-mochi svg {
+  width: 100%;
+  transform-origin: 50% 90%; /* squash from the bottom, like a soft mochi */
+}
+
+/* quiz.js adds "is-happy" when Mochi talks: bounce + show the bubble */
+.quiz-buddy.is-happy .quiz-buddy-mochi svg {
+  animation: bounce 0.8s ease;
+}
+
+/* Changing faces: the drawing holds six faces, and quiz.js sets data-face
+   on .quiz-buddy (calm, happy, sparkle, wink, shy, love). Only the
+   matching face is shown. */
+.buddy-face { display: none; }
+
+.quiz-buddy[data-face="calm"]    .face-calm,
+.quiz-buddy[data-face="happy"]   .face-happy,
+.quiz-buddy[data-face="sparkle"] .face-sparkle,
+.quiz-buddy[data-face="wink"]    .face-wink,
+.quiz-buddy[data-face="shy"]     .face-shy,
+.quiz-buddy[data-face="love"]    .face-love {
+  display: inline;
+}
+
+.quiz-buddy-bubble {
+  position: relative;
+  margin-bottom: 1.1rem;
+  padding: 0.7rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--purple-dark);
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  /* hidden (shrunk and see-through) until Mochi talks */
+  opacity: 0;
+  transform: scale(0.6) translateY(12px);
+  transform-origin: 50% 100%;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quiz-buddy.is-happy .quiz-buddy-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Little tail pointing down at Mochi */
+.quiz-buddy-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border-right: 3px solid var(--purple-dark);
+  border-bottom: 3px solid var(--purple-dark);
+  transform: rotate(45deg);
+}
+
+/* Name tag under Mochi, like a strip of washi tape */
+.quiz-buddy-name {
+  width: fit-content;
+  margin: 0.5rem auto 0;
+  padding: 0.2rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--purple-dark);
+  background-color: var(--matcha);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.45) 0 6px,
+    transparent 6px 12px
+  );
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  transform: rotate(-2deg);
+}
+
+/* Mochi "pops in" with a springy grow when the quiz screen appears */
+@keyframes buddy-pop-in {
+  0%   { opacity: 0; transform: scale(0.3) translateY(40px); }
+  70%  { opacity: 1; transform: scale(1.08) translateY(-6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+/* ---------- 9. Responsive ---------- */
+
+/* Very small phones: one answer per row, emoji on the left */
+@media (max-width: 359px) {
+  .answer-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .answer-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .answer-emoji {
+    width: 42px;
+    height: 42px;
+    font-size: 1.3rem;
+  }
+}
+
+/* Tablets and desktops: roomier page and bigger answer cards */
+@media (min-width: 768px) {
+  .quiz-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .quiz-top {
+    margin-bottom: 1.5rem;
+  }
+
+  .book-page {
+    padding: 2.25rem 2.5rem 2.25rem;
+  }
+
+  .scene-icon {
+    width: 72px;
+    height: 72px;
+    font-size: 2.3rem;
+  }
+
+  .scene-text {
+    margin-bottom: 1.75rem;
+    font-size: 1.05rem;
+  }
+
+  .answer-grid {
+    gap: 1rem;
+  }
+
+  .answer-card {
+    padding: 1.25rem 1rem;
+    font-size: 1rem;
+  }
+
+  .answer-emoji {
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+  }
+
+  .result-character {
+    width: 140px;
+  }
+
+  /* Tablets and desktops: Mochi slides up from the bottom corner instead.
+     The quiz buttons are in the middle of the wide screen, so there is no overlap. */
+  .mochi-pop {
+    top: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    align-items: flex-end;
+    transform: translateY(140%);
+  }
+
+  .mochi-pop-bubble {
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    /* square bottom-right corner points toward Mochi */
+    border-radius: var(--radius) var(--radius) 4px var(--radius);
+  }
+
+  .mochi-pop-mascot {
+    width: 80px;
+  }
+}
+
+/* Wide screens: show the big reading buddy in the empty space
+   to the right of the storybook page */
+@media (min-width: 1200px) {
+  #question-screen {
+    position: relative; /* the buddy is placed relative to this screen */
+  }
+
+  .quiz-buddy {
+    display: block;
+    position: absolute;
+    top: 9rem;
+    /* 50% = middle of the screen; the page is 760px wide, so its
+       right edge is 380px from the middle. Add a 2rem gap. */
+    left: calc(50% + 380px + 2rem);
+    /* use the free space, but stay between 170px and 230px wide */
+    width: clamp(170px, calc((100vw - 760px) / 2 - 5rem), 230px);
+    animation: buddy-pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}

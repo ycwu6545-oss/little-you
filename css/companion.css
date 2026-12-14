@@ -1,0 +1,387 @@
+/* ==========================================================
+   Little You — Mochi Companion (used by every page)
+   ----------------------------------------------------------
+   Every so often, Mochi slides in from the left or right edge
+   of the screen, does one cute action, and slides away again.
+   js/companion.js picks the side and the action.
+
+   How the pieces are nested (outside → inside):
+     .companion          fixed to the bottom corner of the screen
+       .companion-slide  slides in and out from the edge
+         .companion-bubble   the speech bubble (never mirrored)
+         .companion-effects  floating hearts, Zzz, sparkles
+         .companion-flip     mirrors Mochi when it comes from the right
+           .companion-art    the action animation (jump, sleep...)
+             svg             Mochi itself
+
+   1. Position & size
+   2. Sliding in and out
+   3. Speech bubble
+   4. Showing the right face and arms for each action
+   5. Action animations
+   6. Floating effects (hearts, Zzz, sparkles)
+   7. Responsive sizes
+   ========================================================== */
+
+
+/* ---------- 1. Position & size ---------- */
+.companion {
+  --companion-size: 84px;          /* phones (bigger on wider screens, see section 7) */
+  position: fixed;
+  bottom: 0.5rem;
+  z-index: 150;                    /* above the page, below the quiz pop-up */
+  width: var(--companion-size);
+  visibility: hidden;              /* hidden until companion.js adds "is-visible" */
+  pointer-events: none;            /* clicks go to the page underneath... */
+}
+
+.companion.from-left  { left: 0.25rem; }
+.companion.from-right { right: 0.25rem; }
+
+.companion svg {
+  display: block;
+  width: 100%;
+  overflow: visible;               /* arms may reach outside the drawing box */
+}
+
+
+/* ---------- 2. Sliding in and out ---------- */
+
+/* Hidden: pushed just past the screen edge */
+.companion-slide {
+  position: relative;
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.companion.from-right .companion-slide {
+  transform: translateX(130%);
+}
+
+/* Visible: slides back onto the screen */
+.companion.is-visible {
+  visibility: visible;
+}
+
+.companion.is-visible .companion-slide {
+  transform: translateX(0);
+}
+
+/* "Peek": only part of Mochi comes out from behind the edge */
+.companion.is-visible[data-action="peek"].from-left  .companion-slide { transform: translateX(-38%); }
+.companion.is-visible[data-action="peek"].from-right .companion-slide { transform: translateX(38%); }
+
+/* Leaving goes a little faster than arriving */
+.companion.is-leaving .companion-slide {
+  transition-duration: 0.5s;
+  transition-timing-function: ease-in;
+}
+
+/* Used by companion.js when it switches sides, so Mochi jumps
+   straight to the new edge instead of sliding across the screen */
+.companion.no-transition .companion-slide {
+  transition: none;
+}
+
+/* ...but Mochi itself can be clicked */
+.companion-mochi {
+  cursor: pointer;
+}
+
+.companion.is-visible .companion-mochi {
+  pointer-events: auto;
+}
+
+/* Mirror Mochi when it comes from the right, so it always faces the page */
+.companion.from-right .companion-flip {
+  transform: scaleX(-1);
+}
+
+
+/* ---------- 3. Speech bubble ---------- */
+.companion-bubble {
+  position: absolute;
+  bottom: 92%;
+  width: max-content;
+  max-width: 150px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--purple-dark);
+  background: var(--white);
+  border: 3px solid var(--purple-dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* The bubble always leans toward the middle of the screen */
+.companion.from-left .companion-bubble {
+  left: 55%;
+  border-bottom-left-radius: 4px;  /* the square corner points at Mochi */
+  transform-origin: bottom left;
+}
+
+.companion.from-right .companion-bubble {
+  right: 55%;
+  border-bottom-right-radius: 4px;
+  transform-origin: bottom right;
+}
+
+/* Pop the bubble in once Mochi has arrived */
+.companion.is-visible .companion-bubble {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.55s;
+}
+
+/* When Mochi leaves, the bubble disappears first, right away */
+.companion.is-leaving .companion-bubble {
+  opacity: 0;
+  transform: scale(0.6);
+  transition-delay: 0s;
+}
+
+/* Flopped over for cuddles: Mochi lies on its side and pokes up higher,
+   so the bubble sits higher too */
+.companion[data-action="cuddle"] .companion-bubble {
+  bottom: 122%;
+}
+
+/* During quiz questions (wide screens), Mochi visits the empty space beside the
+   storybook page. The bubble sits right above Mochi so it never reaches the page. */
+.companion.in-quiz .companion-bubble {
+  max-width: 165px;
+}
+
+.companion.in-quiz.from-left .companion-bubble {
+  left: 8%;
+}
+
+.companion.in-quiz.from-right .companion-bubble {
+  right: 8%;
+}
+
+
+/* ---------- 4. Showing the right face and arms for each action ----------
+   The drawing holds every face and arm pose. Each piece has classes
+   like "for-heart for-wave" that list the actions it belongs to.
+   Pieces are hidden by default; the line for the current action
+   (set on data-action by companion.js) shows only its pieces. */
+.companion .part { display: none; }
+
+.companion[data-action="heart"]  .for-heart,
+.companion[data-action="cuddle"] .for-cuddle,
+.companion[data-action="peek"]   .for-peek,
+.companion[data-action="jump"]   .for-jump,
+.companion[data-action="wave"]   .for-wave,
+.companion[data-action="sleep"]  .for-sleep {
+  display: inline;
+}
+
+
+/* ---------- 5. Action animations ----------
+   Each animation waits about half a second (the delay), so it
+   starts after Mochi has finished sliding in. */
+.companion-art {
+  transform-origin: 50% 92%;       /* the bottom of Mochi, like its feet */
+}
+
+/* ♡ Heart hands: a soft, happy sway */
+.companion.is-visible[data-action="heart"] .companion-art {
+  animation: c-sway 1.6s ease-in-out 0.5s infinite;
+}
+
+/* The little heart between its hands gently beats */
+.companion.is-visible .c-hand-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: c-heartbeat 0.9s ease-in-out 0.6s infinite;
+}
+
+/* Cuddles: wobble, flop over onto its side, then wiggle its arms */
+.companion.is-visible[data-action="cuddle"] .companion-art {
+  animation: c-flop 1.1s ease-in-out 0.5s both;
+  transform-origin: 82% 88%;       /* tips over its front corner, so it stays on screen */
+}
+
+.companion.is-visible .c-reach-arm {
+  transform-box: fill-box;
+  animation: c-reach 0.5s ease-in-out 1.4s infinite alternate;
+}
+
+.c-reach-arm.c-left  { transform-origin: 100% 100%; }
+.c-reach-arm.c-right { transform-origin: 0% 100%; }
+
+/* Peek: a curious little head tilt */
+.companion.is-visible[data-action="peek"] .companion-art {
+  animation: c-peek 2.4s ease-in-out 0.6s infinite;
+}
+
+/* You got this: happy hops */
+.companion.is-visible[data-action="jump"] .companion-art {
+  animation: c-hop 0.6s ease-in-out 0.5s infinite;
+}
+
+/* Blush & wave: one hand waves back and forth */
+.companion.is-visible[data-action="wave"] .companion-art {
+  animation: c-sway 2s ease-in-out 0.5s infinite;
+}
+
+.companion.is-visible .c-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;       /* the shoulder */
+  animation: c-wave 0.5s ease-in-out 0.5s infinite alternate;
+}
+
+/* Sleepy: slow breathing, plus a little sleep bubble by its mouth */
+.companion.is-visible[data-action="sleep"] .companion-art {
+  animation: c-breathe 2.6s ease-in-out 0.5s infinite;
+}
+
+.companion.is-visible .c-sleep-bubble {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: c-sleep-bubble 2.6s ease-in-out 0.5s infinite;
+}
+
+@keyframes c-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+@keyframes c-heartbeat {
+  0%, 100% { transform: scale(1); }
+  30%      { transform: scale(1.25); }
+  60%      { transform: scale(0.95); }
+}
+
+@keyframes c-flop {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-8deg); }
+  45%  { transform: rotate(10deg); }
+  80%  { transform: rotate(72deg); }
+  90%  { transform: rotate(64deg); }
+  100% { transform: rotate(68deg); }
+}
+
+@keyframes c-reach {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(12deg); }
+}
+
+@keyframes c-peek {
+  0%, 100% { transform: rotate(8deg); }
+  50%      { transform: rotate(16deg) translateY(-3%); }
+}
+
+@keyframes c-hop {
+  0%, 100% { transform: translateY(0) scale(1.06, 0.94); }   /* squish on landing */
+  15%      { transform: translateY(0) scale(1, 1); }
+  50%      { transform: translateY(-28%) scale(0.97, 1.04); } /* stretch in the air */
+}
+
+@keyframes c-wave {
+  from { transform: rotate(-14deg); }
+  to   { transform: rotate(22deg); }
+}
+
+@keyframes c-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.03, 0.96); }
+}
+
+@keyframes c-sleep-bubble {
+  0%, 100% { transform: scale(0.5); }
+  50%      { transform: scale(1.3); }
+}
+
+
+/* ---------- 6. Floating effects (hearts, Zzz, sparkles) ---------- */
+.companion-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --drift: 10px;                   /* which way the effects drift sideways */
+}
+
+.companion-effects span {
+  position: absolute;
+  bottom: 78%;
+  opacity: 0;
+  font-weight: 800;
+  line-height: 1;
+  /* The animation's timing; the action rules below give it a name to start it */
+  animation-duration: 2.4s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+  animation-delay: 0.5s;
+}
+
+/* Each one starts at a different time so they rise one after another */
+.companion-effects span:nth-child(2) { animation-delay: 1.3s; }
+.companion-effects span:nth-child(3) { animation-delay: 2.1s; }
+
+/* Effects rise above Mochi's head, on the edge side, so they never float over the bubble */
+.companion.from-left  .companion-effects span { left: 18%; }
+.companion.from-right .companion-effects span { right: 18%; }
+.companion.from-right .companion-effects { --drift: -10px; }
+
+/* Start only the effects for the current action */
+.companion.is-visible[data-action="heart"] .fx-heart,
+.companion.is-visible[data-action="sleep"] .fx-zzz,
+.companion.is-visible[data-action="jump"]  .fx-sparkle {
+  animation-name: c-float-up;
+}
+
+.fx-heart   { color: var(--pink-deep); font-size: 1.1rem; }
+.fx-zzz     { color: var(--purple); font-size: 1rem; }
+.fx-zzz:nth-child(2) { font-size: 1.25rem; }
+.fx-zzz:nth-child(3) { font-size: 0.85rem; }
+.fx-sparkle { color: var(--matcha-deep); font-size: 1rem; }
+
+/* Rise up, drift sideways a little, and fade away */
+@keyframes c-float-up {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), -55px) scale(1.15); }
+}
+
+
+/* ---------- 7. Responsive sizes ---------- */
+
+/* Tablets: a little bigger */
+@media (min-width: 768px) {
+  .companion {
+    --companion-size: 115px;
+    bottom: 1rem;
+  }
+
+  .companion-bubble {
+    max-width: 180px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Laptops & desktops: full size */
+@media (min-width: 1200px) {
+  .companion {
+    --companion-size: 140px;
+    bottom: 1.25rem;
+  }
+
+  .companion.from-left  { left: 0.75rem; }
+  .companion.from-right { right: 0.75rem; }
+
+  .companion-bubble {
+    max-width: 200px;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+  .companion-effects span { font-size: 1.35rem; }
+}
